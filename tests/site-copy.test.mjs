@@ -11,12 +11,17 @@ const html = readFileSync(new URL('../serenity.html', import.meta.url), 'utf8');
 
 const shared = {
   'android': 'Android coming soon.',
+  'waitlist-button': 'Join the waitlist',
+  'waitlist-placeholder': 'Your email',
+  'waitlist-submit': 'Join',
+  'waitlist-done': "You're on the list. We'll email you when it's on the App Store.",
+  'waitlist-error': "That didn't go through. Try again?",
   'footer-privacy': 'Privacy',
   'footer-credits': 'Credits',
   'made-by': 'Made with ♥ by [Alien Emoji](https://alienemoji.com)',
 };
 
-test('all three versions carry the shared android and footer blocks', () => {
+test('all three versions carry the shared android, waitlist and footer blocks', () => {
   assert.deepEqual(Object.keys(copy), ['a', 'b', 'c']);
   for (const doc of Object.values(copy)) for (const [k, v] of Object.entries(shared)) assert.equal(doc[k], v, k);
 });
@@ -45,4 +50,9 @@ test("B and C keep their texts from the base commit", () => {
 test('the page has no android section', () => {
   assert.ok(!html.includes('data-copy="android-email"'));
   assert.ok(!/class="[^"]*\bandroid\b[^"]*"/.test(html));
+});
+test('the waitlist markup uses its copy blocks and sits under the iPhone button', () => {
+  for (const k of ['waitlist-button', 'waitlist-submit', 'waitlist-done', 'waitlist-error']) assert.ok(html.includes(`data-copy="${k}"`), k);
+  assert.ok(html.includes('data-copy-placeholder="waitlist-placeholder"'));
+  assert.ok(html.indexOf('id="cta"') < html.indexOf('class="wl-open"'));
 });

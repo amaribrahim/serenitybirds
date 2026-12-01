@@ -9,6 +9,13 @@
     "button-note": "Free beta through TestFlight, Apple's app for testing. It takes a minute.",
     "android": "Android coming soon."
   },
+  "Waitlist": {
+    "waitlist-button": "Join the waitlist",
+    "waitlist-placeholder": "Your email",
+    "waitlist-submit": "Join",
+    "waitlist-done": "You're on the list. We'll email you when it's on the App Store.",
+    "waitlist-error": "That didn't go through. Try again?"
+  },
   "Footer": {
     "footer-privacy": "Privacy",
     "footer-credits": "Credits",

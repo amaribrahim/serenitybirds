@@ -91,11 +91,35 @@ h1{font-weight:300;font-size:34px;font-size:clamp(26px,min(8.6cqi,6.4cqb),52px);
   margin-bottom:12px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--muted)}
 .sub{font-size:15px;font-size:clamp(14px,min(3.7cqi,2.6cqb),17px);line-height:1.5;color:var(--muted);max-width:32em;padding-bottom:18px}
-.get{display:flex;gap:16px;align-items:center;flex-wrap:wrap;flex:none}
+.get{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;flex:none}
 a.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;font-weight:500;font-size:17px;text-decoration:none;
   border-radius:99px;background:var(--brand);color:var(--brand-fg);text-shadow:none}
 a.cta svg{width:18px;height:18px;fill:currentColor}
 .note{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:30em;flex:none}
+
+/* the waitlist: a quiet outline button under the cream one; tapping it swaps in the email row.
+   The state on .wl decides what shows: closed, open, sending, done, error. */
+.wl{flex:0 0 100%;max-width:22em;text-shadow:none}
+.wl-open,.wl input,.wl-row button{font:400 16px/1.2 var(--font)}
+.wl-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;cursor:pointer;
+  color:var(--fg);background:transparent;border:1px solid var(--line);font-weight:500;-webkit-tap-highlight-color:transparent;
+  transition:background-color .2s,border-color .2s}
+.wl-open:hover{border-color:rgba(244,242,234,.6);background:rgba(244,242,234,.08)}
+.wl-row{display:flex;gap:8px}
+.wl input{flex:1;min-width:0;height:44px;padding:0 18px;border-radius:99px;color:var(--fg);background:rgba(var(--scrim),.5);
+  border:1px solid var(--line);-webkit-appearance:none;appearance:none}
+.wl input::placeholder{color:var(--muted);opacity:.8}
+.wl input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wl-row button{flex:none;height:44px;padding:0 20px;border-radius:99px;cursor:pointer;font-weight:500;
+  color:var(--fg);background:rgba(244,242,234,.16);border:1px solid var(--fg);transition:background-color .2s}
+.wl-row button:hover{background:rgba(244,242,234,.26)}
+.wl-row button:disabled{opacity:.55;cursor:default}
+.wl-done,.wl-error{font-size:14.5px;line-height:1.45;color:var(--fg)}
+.wl-error{margin-top:8px;color:#f3c9b8}
+.wl[data-state="closed"] .waitlist,.wl:not([data-state="closed"]) .wl-open{display:none}
+.wl:is([data-state="closed"],[data-state="open"],[data-state="sending"],[data-state="done"]) .wl-error,
+.wl:not([data-state="done"]) .wl-done,.wl[data-state="done"] .wl-row{display:none}
+.wl[data-state="sending"] .wl-row button{opacity:.55;pointer-events:none}
 
 @container (max-height:500px){
   .overlay{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -106,6 +130,7 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
   .sub{line-height:1.4;padding-bottom:14px}
   a.cta{height:46px;font-size:16px;padding:0 20px}
   .note{font-size:12.5px;margin-top:8px}
+  .get{gap:8px 16px}
 }
 
 /* while playing: a small pause button whose outline fills as the video plays (taps anywhere on the video also pause),
@@ -203,5 +228,6 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .eq b{animation:none;transform:scaleY(.7)}
+  .wl-open,.wl-row button{transition:none}
   .overlay,.pause,.pause .fill{transition:none}
 }

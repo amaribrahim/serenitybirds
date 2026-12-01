@@ -83,7 +83,7 @@ test('the shipped copy survives a round trip through the editor', () => {
   assert.equal(JSON.stringify(back.json), JSON.stringify(json), 'order is kept');
 });
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
-const asked = new Set([...read('../serenity.html').matchAll(/data-copy="([^"]+)"/g)].map(m => m[1]));
+const asked = new Set([...read('../serenity.html').matchAll(/data-copy(?:-placeholder)?="([^"]+)"/g)].map(m => m[1]));
 test('every block the page asks for exists in the shipped copy', () => {
   const copy = flatten(JSON.parse(read('../assets/serenity/copy.json')));
   assert.ok(asked.size > 5, 'page is wired to the copy');

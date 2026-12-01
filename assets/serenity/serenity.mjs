@@ -10,6 +10,7 @@
   The PostHog project key is public by design: it can only send events.
 */
 import { playsAfterSwitch } from "./player-state.mjs";
+import { cleanEmail, eventBody } from "./waitlist.mjs";
 import { flatten, pickVersion, toHTML, toPlain, connectEditor } from "./copy-core.mjs";
 
 const CONFIG = {
@@ -67,19 +68,17 @@ const attrib = {
 };
 
 // ---- analytics: PostHog
-function track(event, props = {}) {
-  if (!counting) { console.info("[page preview]", event, props); return; }
-  if (!C.posthogKey) return;
-  fetch(`${C.posthogHost}/i/v0/e/`, {
-    method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      api_key: C.posthogKey, event: "web_" + event, distinct_id: "web-" + session,
-      properties: {
-        ...attrib, ...props, $current_url: location.href, $referrer: attrib.referrer,
-        $process_person_profile: false, $lib: "serenity-page"
-      }
-    })
-  }).catch(() => {});
+// Resolves true when the event was accepted (or in a local preview), false on a network error or a refusal.
+async function track(event, props = {}) {
+  if (!counting) { console.info("[page preview]", event, props); return true; }
+  if (!C.posthogKey) return false;
+  try {
+    const r = await fetch(`${C.posthogHost}/i/v0/e/`, {
+      method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(eventBody({ key: C.posthogKey, event, session, attrib, props, url: location.href }))
+    });
+    return r.ok;
+  } catch { return false; }
 }
 
 // ---- fill the page. Runs again on every edit in the copy editor. Empty text hides its element.
@@ -89,6 +88,7 @@ function render() {
     el.innerHTML = toHTML(text);
     el.hidden = !text;
   }
+  for (const el of document.querySelectorAll("[data-copy-placeholder]")) el.placeholder = toPlain(t(el.dataset.copyPlaceholder));
   const [name, tagline, subtext] = ["name", "tagline", "subtext"].map(key => toPlain(t(key)));
   document.title = [name, tagline === name ? subtext : tagline].filter(Boolean).join(": ");
   $("mark").setAttribute("aria-label", `${toPlain(t("name"))}, top of page`);
@@ -108,6 +108,28 @@ for (const a of document.querySelectorAll("[data-get]")) {
   a.href = C.testflightUrl;
   a.addEventListener("click", () => track("testflight_click", { where: a.dataset.where }));
 }
+
+// ---- waitlist: the state on #wl (closed, open, sending, done, error) decides in CSS what shows
+const wl = $("wl"), wlForm = $("waitlist"), wlInput = wlForm.elements.email;
+const wlState = s => { wl.dataset.state = s; wlForm.querySelector("[type=submit]").disabled = s === "sending"; };
+let wlOpened = false;
+$("wl-open").addEventListener("click", () => {
+  wlState("open");
+  wlInput.focus();
+  if (!wlOpened) { wlOpened = true; track("waitlist_open"); }
+});
+wlInput.addEventListener("input", () => wlInput.setCustomValidity(""));
+wlForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = cleanEmail(wlInput.value);
+  if (!email) { wlInput.setCustomValidity("Enter a valid email address."); wlInput.reportValidity(); return; }
+  wlInput.setCustomValidity("");
+  wlState("sending");
+  const ok = await track("waitlist_join", { email, where: listen.classList.contains("is-ended") ? "ended" : "hero" });
+  wlState(ok ? "done" : "error");
+});
+// Local previews only: ?wl=open|sending|done|error shows that state, for screenshots.
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && q.get("wl")) { wlState(q.get("wl")); if (q.get("wl") !== "done") wlInput.value = "amar@example.com"; }
 
 // ---- footer: Privacy and Credits open their text in place; opening one closes the other
 const foldButtons = [...document.querySelectorAll("[data-fold]")];
@@ -180,7 +202,7 @@ for (const b of placeButtons) b.addEventListener("click", () => {
 $("play").addEventListener("click", e => { e.stopPropagation(); playNow(); });
 $("pause").addEventListener("click", e => { e.stopPropagation(); player.pause(); });
 stage.addEventListener("click", e => {
-  if (e.target.closest("a, button")) return;             // the copy's own links and buttons
+  if (e.target.closest("a, button, input, form, label, .wl")) return;   // the copy's own links, buttons and the waitlist
   if (String(getSelection?.() ?? "")) return;            // someone selecting text
   if (!player.paused && !player.ended) player.pause(); else playNow();
 });
