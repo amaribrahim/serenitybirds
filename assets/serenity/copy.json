@@ -1,19 +1,20 @@
 {
   "Copy": {
-    "tagline": "The power of birding in an app.",
-    "subtext": "Immerse yourself in the calm of nature from wherever you are. Enter a living aviary of sound and explore true-to-life, generative soundscapes recreated from ecological data. Learn about the birds you hear and the calls they make."
+    "tagline": "The benefits of birding in an app.",
+    "subtext": "Go birding at home in a living aviary made of sound. Immerse yourself in serene birdsong and peaceful nature sounds.\nLearn about the birds you hear in true-to-life soundscapes of real birding hotspots."
   },
   "Name and download": {
     "name": "Serenity Birdscapes",
     "button": "Try it on iPhone",
-    "button-note": "Free beta through TestFlight, Apple's app for testing.\nAndroid coming soon. Sign up to be notified. // rewrite this in a more standard appy way"
+    "button-note": "Free beta through TestFlight, Apple's app for testing.",
+    "android": "Android coming soon."
   },
-  "Android": {
-    "android-email": "// remove this section"
-  },
-  "Photo and privacy": {
+  "Footer": {
+    "footer-privacy": "Privacy",
+    "footer-credits": "Credits",
+    "made-by": "Made with ♥ by [Alien Emoji](https://alienemoji.com)",
     "privacy": "This page counts visits, taps and which link brought you here, with no cookies and no ad trackers.",
-    "privacy-app": "The app's own policy is at [alienemoji.com/privacy](privacy.html).",
+    "privacy-app": "The app's own policy is at [alienemoji.com/privacy](https://alienemoji.com/privacy.html).",
     "credits": "Photo: Elkmont, [Ken Lund, \"Quiet Walkway, Newfound Gap Road\"](https://www.flickr.com/photos/kenlund/5810933448/), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Independent project, not affiliated with the National Park Service or Minnesota State Parks."
   },
   "Places": {

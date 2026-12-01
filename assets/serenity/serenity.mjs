@@ -91,7 +91,6 @@ function render() {
   const [name, tagline, subtext] = ["name", "tagline", "subtext"].map(key => toPlain(t(key)));
   document.title = [name, tagline === name ? subtext : tagline].filter(Boolean).join(": ");
   $("mark").setAttribute("aria-label", `${toPlain(t("name"))}, top of page`);
-  $("android").hidden = $("androidText").hidden;
   // a tab label that wraps keeps its dot on the first line ("Wild River ·" / "June"), never "· June"
   for (const el of document.querySelectorAll(".places [data-copy]")) el.innerHTML = el.innerHTML.replaceAll(" · ", "\u00a0· ");
   fitCopy();
@@ -111,9 +110,15 @@ for (const a of document.querySelectorAll("[data-get]")) {
   a.addEventListener("click", () => track("testflight_click", { where: a.dataset.where }));
 }
 
-// ---- Android: one line of copy; a link in it counts as an email tap
-$("androidText").addEventListener("click", e => {
-  if (e.target.closest("a")) track("android_email_click");
+// ---- footer: Privacy and Credits open their text in place; opening one closes the other
+const foldButtons = [...document.querySelectorAll("[data-fold]")];
+for (const b of foldButtons) b.addEventListener("click", () => {
+  const open = b.getAttribute("aria-expanded") !== "true";
+  for (const o of foldButtons) {
+    const on = o === b && open;
+    o.setAttribute("aria-expanded", String(on));
+    $(o.dataset.fold).hidden = !on;
+  }
 });
 
 // ---- place videos: the tabs in the HTML are the list of places. One player, no native controls:

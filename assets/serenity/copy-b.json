@@ -6,14 +6,15 @@
   "Name and download": {
     "name": "Serenity Birdscapes",
     "button": "Try it on iPhone",
-    "button-note": "Free beta through TestFlight, Apple's app for testing. It takes a minute."
+    "button-note": "Free beta through TestFlight, Apple's app for testing. It takes a minute.",
+    "android": "Android coming soon."
   },
-  "Android": {
-    "android-email": "On Android, or waiting for the App Store? Email us and we'll write once, when it's ready."
-  },
-  "Photo and privacy": {
+  "Footer": {
+    "footer-privacy": "Privacy",
+    "footer-credits": "Credits",
+    "made-by": "Made with ♥ by [Alien Emoji](https://alienemoji.com)",
     "privacy": "This page counts visits, taps and which link brought you here, with no cookies and no ad trackers.",
-    "privacy-app": "The app's own policy is at [alienemoji.com/privacy](privacy.html).",
+    "privacy-app": "The app's own policy is at [alienemoji.com/privacy](https://alienemoji.com/privacy.html).",
     "credits": "Photo: Elkmont, [Ken Lund, \"Quiet Walkway, Newfound Gap Road\"](https://www.flickr.com/photos/kenlund/5810933448/), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Independent project, not affiliated with the National Park Service or Minnesota State Parks."
   },
   "Places": {

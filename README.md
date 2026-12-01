@@ -19,9 +19,9 @@ Or double-click `serenity serve.command` in Finder. It serves this folder at htt
 - Two layouts on laptops (900 px and up). The default is wide: a 16:9 player like a YouTube video, with the copy on the left, the video in the middle and the place buttons stacked on the right. The copy and buttons stay while the video plays; only the play button goes. `?layout=narrow` shows the narrow column instead (header, tabs and stage in one column). Phones and tablets always get the phone layout (tabs on top, copy on the video). Combine with copy versions: `?v=b&layout=narrow`. Events carry `layout`.
 - The video is sized to its own frame, not the stage, so it reads as a lit screen on the glow: rounded corners, a faint edge and a drop shadow (`#player` in `serenity.css`). A fixed darkening towards the window's edges (`body::after`) keeps the middle brightest.
 - The glow: the whole page background is the current frame (the poster before it plays) drawn into an 18×39 canvas, stretched over the window, blurred and darkened. It stays fixed while the page scrolls. The stage is see-through, so the same glow fills the space beside the video. `--glow` in `serenity.css` sets its strength; `0` leaves the plain green.
-- Under the first screen: the Elkmont bird-list still, the Android line, and the credits and privacy fold.
+- Under the first screen: the Elkmont bird-list still, and the footer row (Privacy · Credits · Made with ♥ by Alien Emoji; Privacy and Credits open their text in place, one at a time). "Android coming soon." follows the button note in the same paragraph.
 - `assets/serenity/video/`: the three screen recordings, each place's poster (frame 1 of the video, the app's Home card) and `elkmont-busy.jpg`.
-- `assets/serenity/serenity.css`, `fonts/` (Outfit, OFL), icons, and the Elkmont photo, which is now only the share image (`og:image`); the page itself no longer shows it.
+- `assets/serenity/serenity.css`, `fonts/` (Outfit, OFL), icons (`icon-64.png` favicon, `mark-96.png` header bird, `icon-180.png` home-screen icon; remake them with `python3 tools/make-icons.py`), and the Elkmont photo, which is now only the share image (`og:image`); the page itself no longer shows it.
 - `tools/copy-editor/`: local copy editor. It loads the page in an iframe, edits the selected version and saves it with a PUT (the server only allows writes to the files in `versions.json`). Project-specific settings are only in `config.json`.
 - `tools/serve.py`: local static server with byte ranges, plus copy saving.
 - `tests/`: `node --test tests/*.test.mjs` and `python3 -m unittest discover tests`.
@@ -29,7 +29,7 @@ Or double-click `serenity serve.command` in Finder. It serves this folder at htt
 ## Notes
 
 - Analytics only fire on `alienemoji.com` hosts. Local previews log `[page preview]` events to the console.
-- The privacy link in the copy points at `privacy.html`, which lives on the main site and isn't included here, so it 404s locally.
+- The privacy link in the copy is absolute (`https://alienemoji.com/privacy.html`), since the page lives on serenitybirds.com.
 - The Content-Security-Policy meta tag in `serenity.html` only allows same-origin scripts, styles and media, plus PostHog.
 - On 2026-11-30 the page went video-first: the background photo is gone, the copy moved onto the video, and the place buttons became one row of tabs above it. The version before that is in `Production/Archive/Serenity Page before video-first 2026-11-30/`. Every block in every copy version is one the page uses (a test checks this).
 - Taken out on 2026-11-27, because the video will explain the features: their captions and photos, the audio sample player, the QR code, the Android signup form and its Supabase code, and the switched-off section under the hero (YouTube video, facts, honesty note, closing button, footer). The contact copy went too, since it was never wired. The site working copy (`AlienEmoji Site`) still has all of it. The place buttons came back on 2026-11-28 as the video picker.

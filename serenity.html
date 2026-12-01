@@ -30,7 +30,7 @@
 <!-- First screen: header, the place tabs, and the video filling the rest. The copy sits on the video and fades out while it plays. -->
 <div class="screen">
   <header>
-    <a class="mark" href="#" id="mark"><img src="assets/serenity/icon-64.png" alt="" width="32" height="32"><span data-copy="name"></span></a>
+    <a class="mark" href="#" id="mark"><img src="assets/serenity/mark-96.png" alt="" width="30" height="30"><span data-copy="name"></span></a>
     <a class="jump" data-get data-where="header" data-copy="button"></a>
   </header>
 
@@ -60,7 +60,7 @@
           <div class="get">
             <a class="cta" id="cta" data-get data-where="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span data-copy="button"></span></a>
           </div>
-          <p class="note" data-copy="button-note"></p>
+          <p class="note"><span data-copy="button-note"></span> <span data-copy="android"></span></p>
         </div>
       </div>
 
@@ -75,17 +75,20 @@
     <figcaption data-copy="busy-caption"></figcaption>
   </figure> -->
 
-  <div class="android" id="android">
-    <p id="androidText" data-copy="android-email"></p>
-  </div>
-
-  <!-- The share-preview photo needs credit, and the page counts visits, so both stay one tap away. -->
-  <details class="fine">
-    <summary>Credits and privacy</summary>
-    <p><span data-copy="credits"></span></p>
-    <p><span data-copy="privacy"></span> <span data-copy="privacy-app"></span></p>
-  </details>
 </div>
+
+<!-- The share-preview photo needs credit, and the page counts visits, so both stay one tap away. -->
+<footer class="foot">
+  <div class="foot-row">
+    <button type="button" aria-expanded="false" aria-controls="foot-privacy" data-fold="foot-privacy" data-copy="footer-privacy"></button>
+    <span aria-hidden="true">·</span>
+    <button type="button" aria-expanded="false" aria-controls="foot-credits" data-fold="foot-credits" data-copy="footer-credits"></button>
+    <span aria-hidden="true">·</span>
+    <span data-copy="made-by"></span>
+  </div>
+  <p id="foot-privacy" hidden><span data-copy="privacy"></span> <span data-copy="privacy-app"></span></p>
+  <p id="foot-credits" hidden><span data-copy="credits"></span></p>
+</footer>
 
 </body>
 </html>
