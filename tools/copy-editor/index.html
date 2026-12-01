@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Copy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor.css">
+<link rel="modulepreload" href="doc.mjs">
+<link rel="modulepreload" href="theme.mjs">
+<script src="editor.mjs" type="module" blocking="render"></script>
+</head>
+<body>
+<iframe id="page" title="Page preview"></iframe>
+<button type="button" id="show-editor" aria-controls="editor" aria-expanded="false" hidden>Show editor</button>
+<aside id="editor" aria-label="Page copy">
+  <div class="top">
+    <div id="versions" role="group" aria-label="Copy version"></div>
+    <div class="tools">
+      <button type="button" id="night" aria-pressed="false">Night</button>
+      <button type="button" id="save" disabled>Save</button>
+      <button type="button" id="hide-editor" aria-controls="editor" aria-expanded="true">Hide editor</button>
+    </div>
+  </div>
+  <textarea id="doc" aria-label="Page copy" spellcheck="true" disabled></textarea>
+  <p id="status" role="status"></p>
+  <p class="help">*emphasis* and [link](https://...) work anywhere. Empty a block to hide it. Save writes the selected version.</p>
+</aside>
+</body>
+</html>

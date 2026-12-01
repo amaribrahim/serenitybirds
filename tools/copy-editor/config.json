@@ -1,0 +1,6 @@
+{
+  "title": "Serenity",
+  "page": "/serenity.html",
+  "versions": "/assets/serenity/versions.json",
+  "start": "serve.command"
+}

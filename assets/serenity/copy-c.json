@@ -1,0 +1,25 @@
+{
+  "Hero": {
+    "tagline": "A living aviary, made of sound.",
+    "subtext": "Listen to birds come and go in an immersive spatial audio that makes you feel like you're really in nature.\n\nEavesdrop on the birds and listen to them socialize in this delightful bird habitat simulator."
+  },
+  "Name and download": {
+    "name": "Serenity Birdscapes",
+    "button": "Try it on iPhone",
+    "button-note": "Free beta through TestFlight, Apple's app for testing."
+  },
+  "Android": {
+    "android-email": "On Android, or waiting for the App Store? Email us and we'll write once, when it's ready."
+  },
+  "Photo and privacy": {
+    "privacy": "This page counts visits, taps and which link brought you here, with no cookies and no ad trackers.",
+    "privacy-app": "The app's own policy is at [alienemoji.com/privacy](privacy.html).",
+    "credits": "Photo: Elkmont, [Ken Lund, “Quiet Walkway, Newfound Gap Road”](https://www.flickr.com/photos/kenlund/5810933448/), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Independent project, not affiliated with the National Park Service or Minnesota State Parks."
+  },
+  "Places": {
+    "place-elkmont": "Elkmont · June",
+    "place-wild-river": "Wild River · June",
+    "place-cades-night": "Cades Cove at Night",
+    "busy-caption": "Elkmont, six minutes in. The lit rows are the birds singing now."
+  }
+}
