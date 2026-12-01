@@ -1,6 +1,6 @@
 # Serenity Birdscapes landing page
 
-Standalone copy of the Serenity page, taken from the Alien Emoji site working copy (`AlienEmoji Site/serenity.html`) on 2026-11-27. It has no dependencies on the rest of the site.
+Standalone Serenity page, served at https://serenitybirds.com/. It started as a copy of the Alien Emoji site's `serenity.html` (2026-11-27) and has no dependencies on that site.
 
 ## Run it
 
@@ -24,14 +24,20 @@ Or double-click `serenity serve.command` in Finder. It serves this folder at htt
 - `assets/serenity/serenity.css`, `fonts/` (Outfit, OFL), icons (`icon-64.png` favicon, `mark-96.png` header bird, `icon-180.png` home-screen icon; remake them with `python3 tools/make-icons.py`), and the Elkmont photo, which is now only the share image (`og:image`); the page itself no longer shows it.
 - `tools/copy-editor/`: local copy editor. It loads the page in an iframe, edits the selected version and saves it with a PUT (the server only allows writes to the files in `versions.json`). Project-specific settings are only in `config.json`.
 - `tools/serve.py`: local static server with byte ranges, plus copy saving.
+- `assets/serenity/site.mjs`: the live URL and the host check for analytics.
+- `tools/build-site.sh`: builds the publishable `_site/`. `publish.command`: tests, commit, push.
+- `.github/workflows/pages.yml`: tests, builds and deploys to GitHub Pages on every push to `main`.
 - `tests/`: `node --test tests/*.test.mjs` and `python3 -m unittest discover tests`.
 
 ## Notes
 
-- Analytics only fire on `alienemoji.com` hosts. Local previews log `[page preview]` events to the console.
-- The privacy link in the copy is absolute (`https://alienemoji.com/privacy.html`), since the page lives on serenitybirds.com.
+- Analytics only fire on `serenitybirds.com` and `www.serenitybirds.com` (`isLiveHost` in `assets/serenity/site.mjs`). Local previews log `[page preview]` events to the console.
+- The privacy link in the copy is absolute (`https://alienemoji.com/privacy.html`), since `privacy.html` doesn't exist on serenitybirds.com.
 - The Content-Security-Policy meta tag in `serenity.html` only allows same-origin scripts, styles and media, plus PostHog.
 - On 2026-11-30 the page went video-first: the background photo is gone, the copy moved onto the video, and the place buttons became one row of tabs above it. The version before that is in `Production/Archive/Serenity Page before video-first 2026-11-30/`. Every block in every copy version is one the page uses (a test checks this).
 - Taken out on 2026-11-27, because the video will explain the features: their captions and photos, the audio sample player, the QR code, the Android signup form and its Supabase code, and the switched-off section under the hero (YouTube video, facts, honesty note, closing button, footer). The contact copy went too, since it was never wired. The site working copy (`AlienEmoji Site`) still has all of it. The place buttons came back on 2026-11-28 as the video picker.
-- The page is meant to be served at `alienemoji.com/serenity` but isn't deployed yet. In the site repo it was uncommitted, and it isn't in `AlienEmoji Dynamic/dist` (the deploy source), so a deploy from Dynamic would delete it. To ship changes, copy `serenity.html` and `assets/serenity/` back (and delete the site's `cades-cove.jpg`, `cades-cove-night.jpg`, `wild-river.jpg`, `short-poster.jpg` and `testflight-qr.svg`, which nothing uses now).
+- Publishing: the page lives at https://serenitybirds.com/ (GitHub Pages, public repo `amaribrahim/serenitybirds`). Edit locally with `serenity serve.command`, then double-click `publish.command`. It runs both test suites, commits everything with a dated message and pushes `main`; the push starts `.github/workflows/pages.yml`, which tests again, builds and deploys. If a test fails, nothing is published.
+- What ships (`tools/build-site.sh [OUT]`, default `_site/`, which is git-ignored): `serenity.html` as `index.html`, `assets/serenity/` (no `.DS_Store`), `CNAME` (`serenitybirds.com`) and `.nojekyll`. Nothing else: no `tools/`, `tests/`, `README.md`, mockups or launchers.
+- The copy editor never goes online; it only exists locally and is not in the build.
+- `CONFIG` in `serenity.mjs` (TestFlight link, PostHog key) is public by design. The canonical and share-image URLs in `serenity.html` and `SITE_URL` in `site.mjs` name the live domain.
 - To replace a video, encode the new take with the command below, swap the file in `assets/serenity/video/` and make the poster from its first frame (the poster is frame 1): `ffmpeg -i take.mov -vf "fps=30,scale=720:-2" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -profile:v high -af "afade=t=in:d=0.3,afade=t=out:st=<length - 1.5>:d=1.5" -c:a aac -b:a 192k -movflags +faststart out.mp4`

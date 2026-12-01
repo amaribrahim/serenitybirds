@@ -5,10 +5,11 @@
   Copy versions: ?v=b loads the B copy file. No ?v= is version a.
   Layout: laptops get the wide 16:9 player; ?layout=narrow shows the narrow column instead. Combine freely: ?v=b&layout=narrow
   Tag shared links with ?utm_source=..., e.g. ?utm_source=qr or ?utm_source=pasadena-audubon&v=s
-  Analytics: PostHog events named web_* (no cookies, no person profiles), only on alienemoji.com.
+  Analytics: PostHog events named web_* (no cookies, no person profiles), only on serenitybirds.com.
 
   The PostHog project key is public by design: it can only send events.
 */
+import { isLiveHost } from "./site.mjs";
 import { playsAfterSwitch } from "./player-state.mjs";
 import { cleanEmail, eventBody } from "./waitlist.mjs";
 import { flatten, pickVersion, toHTML, toPlain, connectEditor } from "./copy-core.mjs";
@@ -30,7 +31,7 @@ const q = new URLSearchParams(location.search);
 // Laptops get the wide 16:9 player; ?layout=narrow keeps the narrow column (phones look the same either way).
 const layout = q.get("layout") === "narrow" ? "narrow" : "wide";
 document.documentElement.dataset.layout = layout;
-const counting = /(^|\.)alienemoji\.com$/.test(location.hostname);   // local previews count nothing
+const counting = isLiveHost(location.hostname);   // local previews count nothing
 
 // The public page only loads the selected version.
 async function loadJSON(url) {
