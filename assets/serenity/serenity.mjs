@@ -9,6 +9,7 @@
 
   The PostHog project key is public by design: it can only send events.
 */
+import { playsAfterSwitch } from "./player-state.mjs";
 import { flatten, pickVersion, toHTML, toPlain, connectEditor } from "./copy-core.mjs";
 
 const CONFIG = {
@@ -91,8 +92,6 @@ function render() {
   const [name, tagline, subtext] = ["name", "tagline", "subtext"].map(key => toPlain(t(key)));
   document.title = [name, tagline === name ? subtext : tagline].filter(Boolean).join(": ");
   $("mark").setAttribute("aria-label", `${toPlain(t("name"))}, top of page`);
-  // a tab label that wraps keeps its dot on the first line ("Wild River ·" / "June"), never "· June"
-  for (const el of document.querySelectorAll(".places [data-copy]")) el.innerHTML = el.innerHTML.replaceAll(" · ", "\u00a0· ");
   fitCopy();
 }
 
@@ -134,7 +133,7 @@ function reportWatched(name = place.dataset.place) {
   track("video_watched", { place: name, seconds: sent[name] });
 }
 function setPlaceLabel() {
-  player.setAttribute("aria-label", `Screen recording of the app at ${toPlain(place.textContent)}`);
+  player.setAttribute("aria-label", `Screen recording of the app at ${toPlain(place.querySelector(".name").textContent)}`);
 }
 // The page's look follows the player: is-playing hides the copy, is-ended turns the play button into replay.
 function sync() {
@@ -165,6 +164,7 @@ posterImg.src = place.dataset.poster;
 
 function choosePlace(button) {
   reportWatched();
+  const resume = playsAfterSwitch(player);   // read before the pause below
   player.pause();
   place = button;
   for (const b of placeButtons) b.setAttribute("aria-pressed", String(b === button));
@@ -172,11 +172,10 @@ function choosePlace(button) {
   player.src = button.dataset.video;
   showProgress();
   setPlaceLabel();
-  playNow();
+  if (resume) playNow();
 }
 for (const b of placeButtons) b.addEventListener("click", () => {
-  if (b !== place) choosePlace(b);
-  else if (player.paused) playNow();
+  if (b !== place) choosePlace(b);   // the same place does nothing; play and pause are the buttons and the video
 });
 $("play").addEventListener("click", e => { e.stopPropagation(); playNow(); });
 $("pause").addEventListener("click", e => { e.stopPropagation(); player.pause(); });

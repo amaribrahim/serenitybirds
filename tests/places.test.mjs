@@ -21,3 +21,26 @@ test('the player waits to load and never loops', () => {
   assert.match(video, /preload="none"/);
   assert.doesNotMatch(video, /\bloop\b/);
 });
+
+const placeButtonsHtml = [...html.matchAll(/<button[^>]*data-place="[^"]+"[^>]*>.*?<\/button>/g)].map(m => m[0]);
+test('each place button has a name and a habitat span with data-copy', () => {
+  assert.equal(placeButtonsHtml.length, 3);
+  for (const b of placeButtonsHtml) {
+    assert.match(b, /<span class="name" data-copy="place-[a-z-]+"><\/span>/);
+    assert.match(b, /<span class="habitat" data-copy="habitat-[a-z-]+"><\/span>/);
+  }
+});
+const habitats = {
+  'habitat-elkmont': 'Eastern Temperate Forest',
+  'habitat-wild-river': 'Riverbank & Forest',
+  'habitat-cades-night': 'Open Valley & Forest Edge',
+};
+const names = {'place-elkmont': 'Elkmont', 'place-wild-river': 'Wild River', 'place-cades-night': 'Cades Cove at Night'};
+for (const file of ['copy.json', 'copy-b.json', 'copy-c.json']) {
+  test(`${file}: habitats and plain place names`, () => {
+    const places = JSON.parse(readFileSync(new URL('../assets/serenity/' + file, import.meta.url), 'utf8')).Places;
+    for (const [k, v] of Object.entries(habitats)) assert.equal(places[k], v);
+    for (const [k, v] of Object.entries(names)) assert.equal(places[k], v);
+    for (const [k, v] of Object.entries(places)) if (k.startsWith('place-')) assert.ok(!v.includes('·'), k);
+  });
+}
