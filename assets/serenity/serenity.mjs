@@ -10,6 +10,7 @@
   The PostHog project key is public by design: it can only send events.
 */
 import { isLiveHost } from "./site.mjs";
+import { frameFrom } from "./frame.mjs";
 import { playsAfterSwitch } from "./player-state.mjs";
 import { cleanEmail, eventBody } from "./waitlist.mjs";
 import { flatten, pickVersion, toHTML, toPlain, connectEditor } from "./copy-core.mjs";
@@ -31,6 +32,7 @@ const q = new URLSearchParams(location.search);
 // Laptops get the wide 16:9 player; ?layout=narrow keeps the narrow column (phones look the same either way).
 const layout = q.get("layout") === "narrow" ? "narrow" : "wide";
 document.documentElement.dataset.layout = layout;
+if (frameFrom(location.search)) document.documentElement.dataset.frame = frameFrom(location.search);   // ?frame=iphone draws a phone around the video (a mockup)
 const counting = isLiveHost(location.hostname);   // local previews count nothing
 
 // The public page only loads the selected version.
