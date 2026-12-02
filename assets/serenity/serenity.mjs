@@ -116,8 +116,7 @@ for (const a of document.querySelectorAll("[data-get]")) {
 const wl = $("wl"), wlForm = $("waitlist"), wlInput = wlForm.elements.email;
 const wlState = s => { wl.dataset.state = s; wlForm.querySelector("[type=submit]").disabled = s === "sending"; };
 const isLocal = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-const wlGuess = platformFromUA(navigator.userAgent);
-if (wlGuess) wlForm.querySelector(`[name=platform][value=${wlGuess}]`).checked = true;
+const wlPlatform = platformFromUA(navigator.userAgent);   // iphone, android or null, from the browser; only PostHog's count uses it
 let wlOpened = false;
 $("wl-open").addEventListener("click", () => {
   wlState("open");
@@ -131,11 +130,10 @@ wlForm.addEventListener("submit", async e => {
   if (!email) { wlInput.setCustomValidity("Enter a valid email address."); wlInput.reportValidity(); return; }
   wlInput.setCustomValidity("");
   wlState("sending");
-  const platform = wlForm.elements.platform.value || null;
   // only the live site reaches Kit; any other host (local, LAN, a preview) just logs, as track() does
-  const ok = !counting ? (console.info("[page preview] kit subscribe", { email, platform }), true)
-    : await subscribe({ email, platform, fetch: window.fetch.bind(window) });
-  if (ok) track("waitlist_join", { where: listen.classList.contains("is-ended") ? "ended" : "hero", platform });   // PostHog only counts: no email
+  const ok = !counting ? (console.info("[page preview] kit subscribe", { email }), true)
+    : await subscribe({ email, fetch: window.fetch.bind(window) });
+  if (ok) track("waitlist_join", { where: listen.classList.contains("is-ended") ? "ended" : "hero", platform: wlPlatform });   // PostHog only counts: no email
   wlState(ok ? "done" : "error");
 });
 // Local previews only: ?wl=open|sending|done|error shows that state, for screenshots.

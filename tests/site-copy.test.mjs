@@ -11,7 +11,7 @@ const html = readFileSync(new URL('../serenity.html', import.meta.url), 'utf8');
 
 // Copy is Amar's to edit in the editor, and publish.command runs these tests, so they check structure, never wording.
 const blocks = ['android', 'waitlist-button', 'waitlist-placeholder', 'waitlist-submit', 'waitlist-done', 'waitlist-error',
-  'waitlist-why', 'waitlist-platform-label', 'waitlist-iphone', 'waitlist-android', 'waitlist-fine',
+  'waitlist-why', 'waitlist-fine',
   'footer-privacy', 'footer-credits', 'made-by', 'privacy', 'privacy-app', 'credits'];
 
 test('all three versions carry the shared android, waitlist and footer blocks', () => {
@@ -39,9 +39,7 @@ test('the waitlist markup uses its copy blocks and sits under the iPhone button'
   assert.ok(html.includes('data-copy-placeholder="waitlist-placeholder"'));
   assert.ok(html.indexOf('id="cta"') < html.indexOf('class="wl-open"'));
 });
-test('the platform choice is two optional radios, and the new copy blocks are in the markup', () => {
-  for (const k of ['waitlist-why', 'waitlist-platform-label', 'waitlist-iphone', 'waitlist-android', 'waitlist-fine']) assert.ok(html.includes(`data-copy="${k}"`), k);
-  assert.match(html, /<input type="radio" name="platform" value="iphone"/);
-  assert.match(html, /<input type="radio" name="platform" value="android"/);
-  assert.ok(!/name="platform"[^>]*required/.test(html));
+test('the waitlist asks only for an email, and its copy blocks are in the markup', () => {
+  for (const k of ['waitlist-why', 'waitlist-fine']) assert.ok(html.includes(`data-copy="${k}"`), k);
+  assert.ok(!html.includes('name="platform"'));
 });

@@ -119,15 +119,7 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
 .wl-error a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .wl-why{font-size:13.5px;line-height:1.45;color:var(--muted);margin:10px 0}
 .wl-fine{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:8px}
-.wl-platform{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;border:0;min-width:0}
-.wl-platform legend{float:left;padding:0;margin-right:4px;font-size:14.5px;color:var(--fg)}
-.wl-platform label{position:relative;flex:none}
-.wl-platform input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.wl-platform span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 18px;border-radius:99px;
-  font:400 15px/1.2 var(--font);color:var(--fg);border:1px solid rgba(244,242,234,.32);transition:background .15s,border-color .15s}
-.wl-platform input:checked+span{background:rgba(244,242,234,.2);border-color:rgba(244,242,234,.7)}
-.wl-platform input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.wl[data-state="done"] :is(.wl-why,.wl-platform,.wl-fine),.wl[data-state="closed"] :is(.wl-platform,.wl-fine){display:none}
+.wl[data-state="done"] :is(.wl-why,.wl-fine),.wl[data-state="closed"] .wl-fine{display:none}
 .wl[data-state="closed"] .waitlist,.wl:not([data-state="closed"]) .wl-open{display:none}
 .wl:is([data-state="closed"],[data-state="open"],[data-state="sending"],[data-state="done"]) .wl-error,
 .wl:not([data-state="done"]) .wl-done,.wl[data-state="done"] .wl-row{display:none}
@@ -240,7 +232,7 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .eq b{animation:none;transform:scaleY(.7)}
-  .wl-open,.wl-row button,.wl-platform span{transition:none}
+  .wl-open,.wl-row button{transition:none}
   .overlay,.pause,.pause .fill{transition:none}
 }
 
