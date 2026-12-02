@@ -1,2 +1,2 @@
-// ?frame=iphone is the only value that draws the phone frame; anything else leaves the page as it is.
-export const frameFrom = search => new URLSearchParams(search).get("frame") === "iphone" ? "iphone" : "";
+// The iPhone frame is the default; only the exact value ?frame=none leaves the plain player.
+export const frameFrom = search => new URLSearchParams(search).get("frame") === "none" ? "" : "iphone";

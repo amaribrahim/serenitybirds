@@ -28,3 +28,9 @@ test('no alienemoji.com/serenity left in the page or modules', () => {
     .map(f => [f, readFileSync(new URL(f, dir), 'utf8')])];
   for (const [name, text] of files) assert.ok(!text.includes('alienemoji.com/serenity'), name);
 });
+test('the CSP lets the page reach PostHog and Kit', () => {
+  const csp = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+  const connect = csp.split(';').map(d => d.trim()).find(d => d.startsWith('connect-src'));
+  assert.ok(connect.includes('https://us.i.posthog.com'));
+  assert.ok(connect.includes('https://app.kit.com'));
+});

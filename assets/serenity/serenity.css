@@ -116,6 +116,18 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
 .wl-row button:disabled{opacity:.55;cursor:default}
 .wl-done,.wl-error{font-size:14.5px;line-height:1.45;color:var(--fg)}
 .wl-error{margin-top:8px;color:#f3c9b8}
+.wl-error a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.wl-why{font-size:13.5px;line-height:1.45;color:var(--muted);margin:10px 0}
+.wl-fine{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:8px}
+.wl-platform{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;border:0;min-width:0}
+.wl-platform legend{float:left;padding:0;margin-right:4px;font-size:14.5px;color:var(--fg)}
+.wl-platform label{position:relative;flex:none}
+.wl-platform input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wl-platform span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 18px;border-radius:99px;
+  font:400 15px/1.2 var(--font);color:var(--fg);border:1px solid rgba(244,242,234,.32);transition:background .15s,border-color .15s}
+.wl-platform input:checked+span{background:rgba(244,242,234,.2);border-color:rgba(244,242,234,.7)}
+.wl-platform input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.wl[data-state="done"] :is(.wl-why,.wl-platform,.wl-fine),.wl[data-state="closed"] :is(.wl-platform,.wl-fine){display:none}
 .wl[data-state="closed"] .waitlist,.wl:not([data-state="closed"]) .wl-open{display:none}
 .wl:is([data-state="closed"],[data-state="open"],[data-state="sending"],[data-state="done"]) .wl-error,
 .wl:not([data-state="done"]) .wl-done,.wl[data-state="done"] .wl-row{display:none}
@@ -228,11 +240,11 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .eq b{animation:none;transform:scaleY(.7)}
-  .wl-open,.wl-row button{transition:none}
+  .wl-open,.wl-row button,.wl-platform span{transition:none}
   .overlay,.pause,.pause .fill{transition:none}
 }
 
-/* ---- ?frame=iphone (a mockup): our own generic phone drawn around the video. The device is as tall as the old video.
+/* ---- ?frame=iphone (the default; ?frame=none turns it off): our own generic phone drawn around the video. The device is as tall as the old video.
    --u is 1% of the device's height (or less if the stage is too narrow for it). The screen is 44.79u wide and 97.05u tall
    (the video's 720:1560), so the device is 100u tall. Bezel 3.3% of the screen width, screen radius 13.5%, outer radius = both. */
 :root[data-frame="iphone"] .stage > *{
@@ -248,12 +260,5 @@ a.cta svg{width:18px;height:18px;fill:currentColor}
 /* the pause button sits on the screen's top-right corner, level with the island */
 :root[data-frame="iphone"] .pause{width:34px;height:34px;right:auto;top:calc(var(--f-top) + calc(2.24 * var(--u)) - 17px);
   left:calc(50% + calc(23.875 * var(--u)) - var(--f-bezel) - 34px - 12px)}
-/* phones, tablets and ?layout=narrow: the copy sits on the screen inside the frame (clipped to its rounded corners)
-   instead of a backdrop across the stage, so the whole device stays visible. The wide layout is untouched. */
-@media (max-width:899px){
-  :root[data-frame="iphone"] .overlay{left:calc(50% - calc(22.395 * var(--u)));right:auto;top:var(--f-bezel);bottom:auto;width:calc(44.79 * var(--u));height:calc(97.05 * var(--u));
-    border-radius:calc(6.05 * var(--u));overflow:hidden;padding:calc(var(--f-top) + calc(4.5 * var(--u)) - var(--f-bezel)) 20px 22px}
-}
-:root[data-frame="iphone"][data-layout="narrow"] .overlay{left:calc(50% - calc(22.395 * var(--u)));right:auto;top:var(--f-bezel);bottom:auto;width:calc(44.79 * var(--u));height:calc(97.05 * var(--u));
-  border-radius:calc(6.05 * var(--u));overflow:hidden;padding:calc(var(--f-top) + calc(4.5 * var(--u)) - var(--f-bezel)) 20px 22px}
+/* below 900 px and in ?layout=narrow the overlay is not touched: the copy sits over the stage as in ?frame=none */
 .island{display:none}

@@ -12,7 +12,7 @@
 import { isLiveHost } from "./site.mjs";
 import { frameFrom } from "./frame.mjs";
 import { playsAfterSwitch } from "./player-state.mjs";
-import { cleanEmail, eventBody } from "./waitlist.mjs";
+import { cleanEmail, eventBody, subscribe, platformFromUA } from "./waitlist.mjs";
 import { flatten, pickVersion, toHTML, toPlain, connectEditor } from "./copy-core.mjs";
 
 const CONFIG = {
@@ -32,7 +32,7 @@ const q = new URLSearchParams(location.search);
 // Laptops get the wide 16:9 player; ?layout=narrow keeps the narrow column (phones look the same either way).
 const layout = q.get("layout") === "narrow" ? "narrow" : "wide";
 document.documentElement.dataset.layout = layout;
-if (frameFrom(location.search)) document.documentElement.dataset.frame = frameFrom(location.search);   // ?frame=iphone draws a phone around the video (a mockup)
+if (frameFrom(location.search)) document.documentElement.dataset.frame = frameFrom(location.search);   // a phone is drawn around the video by default; ?frame=none leaves the plain player
 const counting = isLiveHost(location.hostname);   // local previews count nothing
 
 // The public page only loads the selected version.
@@ -115,6 +115,9 @@ for (const a of document.querySelectorAll("[data-get]")) {
 // ---- waitlist: the state on #wl (closed, open, sending, done, error) decides in CSS what shows
 const wl = $("wl"), wlForm = $("waitlist"), wlInput = wlForm.elements.email;
 const wlState = s => { wl.dataset.state = s; wlForm.querySelector("[type=submit]").disabled = s === "sending"; };
+const isLocal = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const wlGuess = platformFromUA(navigator.userAgent);
+if (wlGuess) wlForm.querySelector(`[name=platform][value=${wlGuess}]`).checked = true;
 let wlOpened = false;
 $("wl-open").addEventListener("click", () => {
   wlState("open");
@@ -128,11 +131,15 @@ wlForm.addEventListener("submit", async e => {
   if (!email) { wlInput.setCustomValidity("Enter a valid email address."); wlInput.reportValidity(); return; }
   wlInput.setCustomValidity("");
   wlState("sending");
-  const ok = await track("waitlist_join", { email, where: listen.classList.contains("is-ended") ? "ended" : "hero" });
+  const platform = wlForm.elements.platform.value || null;
+  // only the live site reaches Kit; any other host (local, LAN, a preview) just logs, as track() does
+  const ok = !counting ? (console.info("[page preview] kit subscribe", { email, platform }), true)
+    : await subscribe({ email, platform, fetch: window.fetch.bind(window) });
+  if (ok) track("waitlist_join", { where: listen.classList.contains("is-ended") ? "ended" : "hero", platform });   // PostHog only counts: no email
   wlState(ok ? "done" : "error");
 });
 // Local previews only: ?wl=open|sending|done|error shows that state, for screenshots.
-if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && q.get("wl")) { wlState(q.get("wl")); if (q.get("wl") !== "done") wlInput.value = "amar@example.com"; }
+if (isLocal && q.get("wl")) { wlState(q.get("wl")); if (q.get("wl") !== "done") wlInput.value = "amar@example.com"; }
 
 // ---- footer: Privacy and Credits open their text in place; opening one closes the other
 const foldButtons = [...document.querySelectorAll("[data-fold]")];

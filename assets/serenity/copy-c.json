@@ -11,10 +11,15 @@
   },
   "Waitlist": {
     "waitlist-button": "Join the waitlist",
+    "waitlist-why": "Get the launch news, progress updates, and a note when Android is ready.",
+    "waitlist-platform-label": "I'm on:",
+    "waitlist-iphone": "iPhone",
+    "waitlist-android": "Android",
     "waitlist-placeholder": "Your email",
     "waitlist-submit": "Join",
-    "waitlist-done": "You're on the list. We'll email you when it's on the App Store.",
-    "waitlist-error": "That didn't go through. Try again?"
+    "waitlist-fine": "No spam. Unsubscribe anytime.",
+    "waitlist-done": "Almost there: check your email and tap the link to confirm.",
+    "waitlist-error": "Oops, that didn't go through. If you're using an ad blocker, turn it off and try again, or email [amar@alienemoji.com](mailto:amar@alienemoji.com) and we'll add you."
   },
   "Footer": {
     "footer-privacy": "Privacy",
